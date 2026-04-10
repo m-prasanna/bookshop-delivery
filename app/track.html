@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePost — Track Order</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">&#128218; PagePost Delivery</div>
+    <nav class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="orders.html">Orders</a>
+      <a href="track.html" class="active">Track</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Track Your Order</h1>
+      <p>Enter your order ID to see real-time delivery status</p>
+    </div>
+  </section>
+
+  <main class="content-full">
+    <div class="track-page-card">
+      <p class="section-label">Enter Order ID</p>
+      <div class="track-search-row">
+        <input class="track-input" type="text" id="track-big" placeholder="e.g. BP-4821" />
+        <button class="btn-brown" style="width:auto;padding:10px 2rem" onclick="doTrack()">Track Order</button>
+      </div>
+
+      <div id="track-detail" class="track-detail hidden">
+
+        <div class="track-header">
+          <div>
+            <div class="track-order-id" id="t-id"></div>
+            <div class="track-book-title" id="t-book"></div>
+            <div class="track-customer" id="t-customer"></div>
+          </div>
+          <span class="status-pill" id="t-pill"></span>
+        </div>
+
+        <div class="track-progress">
+          <div class="progress-steps" id="progress-steps"></div>
+        </div>
+
+        <div class="track-meta-row">
+          <div class="track-meta-box">
+            <div class="meta-label">Estimated Delivery</div>
+            <div class="meta-val" id="t-eta"></div>
+          </div>
+          <div class="track-meta-box">
+            <div class="meta-label">Courier</div>
+            <div class="meta-val" id="t-courier"></div>
+          </div>
+          <div class="track-meta-box">
+            <div class="meta-label">Delivery Address</div>
+            <div class="meta-val" id="t-address"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="not-found" class="not-found hidden">
+        Order not found. Please check your Order ID (e.g. BP-4821).
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>PagePost Delivery &copy; 2026</span>
+    <span>DevOps Project &mdash; Docker &bull; Kubernetes &bull; Ansible &bull; GitHub Actions</span>
+  </footer>
+
+  <script>
+    const ORDERS = {
+      'BP-4821': {
+        book: 'Dune — Frank Herbert', customer: 'Emma Clarke',
+        address: '14 Oak Lane, London', status: 'transit',
+        statusLabel: 'In Transit', eta: 'Today, 2:30 PM',
+        courier: 'FastBooks Express', activeStep: 2,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      },
+      'BP-4822': {
+        book: 'Atomic Habits — James Clear', customer: 'Tom Reeves',
+        address: '8 Maple Street', status: 'delivered',
+        statusLabel: 'Delivered', eta: 'Delivered at 11:45 AM',
+        courier: 'PagePost Direct', activeStep: 3,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      },
+      'BP-4823': {
+        book: 'The Pragmatic Programmer', customer: 'Sarah Kim',
+        address: '32 Birch Road', status: 'preparing',
+        statusLabel: 'Preparing', eta: 'Tomorrow, 12:00 PM',
+        courier: 'Not yet assigned', activeStep: 0,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      },
+      'BP-4824': {
+        book: '1984 — George Orwell', customer: 'Alex Wang',
+        address: '5 River Close', status: 'pending',
+        statusLabel: 'Pending', eta: 'TBC',
+        courier: 'Not yet assigned', activeStep: -1,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      },
+      'BP-4825': {
+        book: 'Clean Code — Robert C. Martin', customer: 'Priya Patel',
+        address: '77 Elm Avenue', status: 'transit',
+        statusLabel: 'In Transit', eta: 'Today, 3:15 PM',
+        courier: 'BookRun Logistics', activeStep: 2,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      },
+      'BP-4826': {
+        book: 'The Hobbit — J.R.R. Tolkien', customer: 'James Moore',
+        address: '3 Cedar Way', status: 'delivered',
+        statusLabel: 'Delivered', eta: 'Delivered at 9:52 AM',
+        courier: 'PagePost Direct', activeStep: 3,
+        steps: ['Order Confirmed', 'Packed & Dispatched', 'Out for Delivery', 'Delivered']
+      }
+    };
+
+    const PILL_CLASS = {
+      transit: 's-transit', delivered: 's-delivered',
+      preparing: 's-preparing', pending: 's-pending'
+    };
+
+    function doTrack() {
+      const id = document.getElementById('track-big').value.trim().toUpperCase();
+      const detail = document.getElementById('track-detail');
+      const notFound = document.getElementById('not-found');
+
+      if (!ORDERS[id]) {
+        detail.className = 'track-detail hidden';
+        notFound.className = 'not-found show';
+        return;
+      }
+
+      notFound.className = 'not-found hidden';
+      const o = ORDERS[id];
+
+      document.getElementById('t-id').textContent = '#' + id;
+      document.getElementById('t-book').textContent = o.book;
+      document.getElementById('t-customer').textContent = o.customer;
+      document.getElementById('t-eta').textContent = o.eta;
+      document.getElementById('t-courier').textContent = o.courier;
+      document.getElementById('t-address').textContent = o.address;
+
+      const pill = document.getElementById('t-pill');
+      pill.textContent = o.statusLabel;
+      pill.className = 'status-pill ' + PILL_CLASS[o.status];
+
+      const stepsEl = document.getElementById('progress-steps');
+      stepsEl.innerHTML = o.steps.map((s, i) => {
+        const cls = i < o.activeStep ? 'p-done' : i === o.activeStep ? 'p-active' : 'p-waiting';
+        return `<div class="p-step ${cls}"><div class="p-dot"></div><div class="p-label">${s}</div></div>`;
+      }).join('<div class="p-line"></div>');
+
+      detail.className = 'track-detail show';
+    }
+  </script>
+
+</body>
+</html>

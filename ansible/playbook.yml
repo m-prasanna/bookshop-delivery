@@ -1,0 +1,102 @@
+---
+# =============================================
+# PagePost Delivery — Ansible Playbook
+# Deploys Docker container on local PC
+#
+# Requirements:
+#   pip install ansible --break-system-packages
+#   ansible-galaxy collection install community.docker
+#
+# Run:
+#   ansible-playbook ansible/playbook.yml
+# =============================================
+
+- name: Deploy PagePost Bookshop Delivery on Local PC
+  hosts: localhost
+  connection: local
+  become: false
+  gather_facts: true
+
+  vars:
+    docker_image: "{{ docker_user }}/bookshop-delivery:latest"
+    container_name: "bookshop-delivery"
+    host_port: 8080
+    container_port: 80
+
+  vars_prompt:
+    - name: docker_user
+      prompt: "Enter your Docker Hub username"
+      private: false
+
+  tasks:
+
+    - name: Check Docker is installed and running
+      command: docker info
+      register: docker_info
+      changed_when: false
+      failed_when: docker_info.rc != 0
+
+    - name: Print Docker version
+      command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Show Docker version
+      debug:
+        msg: "Docker is available: {{ docker_version.stdout }}"
+
+    - name: Pull latest Docker image from Docker Hub
+      community.docker.docker_image:
+        name: "{{ docker_image }}"
+        source: pull
+        force_source: true
+      register: pull_result
+
+    - name: Show pull result
+      debug:
+        msg: "Image pulled: {{ docker_image }}"
+
+    - name: Stop and remove existing container (if running)
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        state: absent
+        force_kill: true
+      ignore_errors: true
+
+    - name: Start new bookshop delivery container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ docker_image }}"
+        state: started
+        restart_policy: always
+        ports:
+          - "{{ host_port }}:{{ container_port }}"
+        labels:
+          app: "bookshop-delivery"
+          managed_by: "ansible"
+          project: "devops-bookshop"
+
+    - name: Wait for container to be healthy
+      command: docker inspect --format="{{ '{{' }}.State.Running{{ '}}' }}" {{ container_name }}
+      register: container_status
+      until: container_status.stdout == "true"
+      retries: 10
+      delay: 2
+      changed_when: false
+
+    - name: Show running container info
+      command: docker ps --filter name={{ container_name }} --format "table {{ '{{' }}.Names{{ '}}' }}\t{{ '{{' }}.Status{{ '}}' }}\t{{ '{{' }}.Ports{{ '}}' }}"
+      register: container_info
+      changed_when: false
+
+    - name: Print container info
+      debug:
+        msg: "{{ container_info.stdout_lines }}"
+
+    - name: Deployment complete
+      debug:
+        msg:
+          - "✅ PagePost Bookshop Delivery is running!"
+          - "🌐 Open in browser: http://localhost:{{ host_port }}"
+          - "🐳 Container: {{ container_name }}"
+          - "📦 Image: {{ docker_image }}"

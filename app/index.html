@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePost — Book Shop Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="logo">&#128218; PagePost Delivery</div>
+    <nav class="nav">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="orders.html">Orders</a>
+      <a href="track.html">Track</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Delivery Dashboard</h1>
+      <p>Friday, April 10, 2026 &mdash; 14 active deliveries in progress</p>
+    </div>
+    <div class="hero-badge">&#128994; All Systems Operational</div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- LEFT COLUMN -->
+    <div class="main-col">
+
+      <!-- STATS -->
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="val">127</div>
+          <div class="lbl">Orders Today</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">94%</div>
+          <div class="lbl">On-Time Rate</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">&#163;2,840</div>
+          <div class="lbl">Revenue Today</div>
+        </div>
+        <div class="stat-box">
+          <div class="val">14</div>
+          <div class="lbl">In Transit</div>
+        </div>
+      </div>
+
+      <!-- ORDERS LIST -->
+      <p class="section-label">Recent Orders</p>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterOrders('all', this)">All</button>
+        <button class="filter-btn" onclick="filterOrders('transit', this)">In Transit</button>
+        <button class="filter-btn" onclick="filterOrders('delivered', this)">Delivered</button>
+        <button class="filter-btn" onclick="filterOrders('preparing', this)">Preparing</button>
+        <button class="filter-btn" onclick="filterOrders('pending', this)">Pending</button>
+      </div>
+
+      <div id="order-list">
+
+        <div class="order-card" data-status="transit">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">Dune &mdash; Frank Herbert</div>
+            <div class="meta">Order #BP-4821 &middot; Emma Clarke &middot; 14 Oak Lane, London</div>
+          </div>
+          <span class="status-pill s-transit">In Transit</span>
+          <span class="order-price">&#163;12.99</span>
+        </div>
+
+        <div class="order-card" data-status="delivered">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">Atomic Habits &mdash; James Clear</div>
+            <div class="meta">Order #BP-4822 &middot; Tom Reeves &middot; 8 Maple Street</div>
+          </div>
+          <span class="status-pill s-delivered">Delivered</span>
+          <span class="order-price">&#163;14.99</span>
+        </div>
+
+        <div class="order-card" data-status="preparing">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">The Pragmatic Programmer</div>
+            <div class="meta">Order #BP-4823 &middot; Sarah Kim &middot; 32 Birch Road</div>
+          </div>
+          <span class="status-pill s-preparing">Preparing</span>
+          <span class="order-price">&#163;34.99</span>
+        </div>
+
+        <div class="order-card" data-status="pending">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">1984 &mdash; George Orwell</div>
+            <div class="meta">Order #BP-4824 &middot; Alex Wang &middot; 5 River Close</div>
+          </div>
+          <span class="status-pill s-pending">Pending</span>
+          <span class="order-price">&#163;9.99</span>
+        </div>
+
+        <div class="order-card" data-status="transit">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">Clean Code &mdash; Robert C. Martin</div>
+            <div class="meta">Order #BP-4825 &middot; Priya Patel &middot; 77 Elm Avenue</div>
+          </div>
+          <span class="status-pill s-transit">In Transit</span>
+          <span class="order-price">&#163;29.99</span>
+        </div>
+
+        <div class="order-card" data-status="delivered">
+          <div class="book-thumb">&#128218;</div>
+          <div class="order-info">
+            <div class="title">The Hobbit &mdash; J.R.R. Tolkien</div>
+            <div class="meta">Order #BP-4826 &middot; James Moore &middot; 3 Cedar Way</div>
+          </div>
+          <span class="status-pill s-delivered">Delivered</span>
+          <span class="order-price">&#163;8.99</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- TRACK ORDER -->
+      <div class="sidebar-card">
+        <p class="section-label">Track an Order</p>
+        <input class="track-input" type="text" id="track-id" placeholder="Enter order ID e.g. BP-4821" />
+        <button class="btn-brown" onclick="trackOrder()">Track &rarr;</button>
+        <div id="track-result" class="track-result hidden"></div>
+      </div>
+
+      <!-- LIVE ROUTE -->
+      <div class="sidebar-card">
+        <p class="section-label">Live Route &mdash; #BP-4821</p>
+        <div class="route">
+          <div class="route-step">
+            <div class="dot done"></div>
+            <div>
+              <div class="step-text">Order confirmed</div>
+              <div class="step-sub">9:14 AM</div>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="route-step">
+            <div class="dot done"></div>
+            <div>
+              <div class="step-text">Packed &amp; dispatched</div>
+              <div class="step-sub">10:02 AM</div>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="route-step">
+            <div class="dot active"></div>
+            <div>
+              <div class="step-text active-text">Out for delivery</div>
+              <div class="step-sub">Est. 2:30 PM</div>
+            </div>
+          </div>
+          <div class="connector"></div>
+          <div class="route-step">
+            <div class="dot waiting"></div>
+            <div>
+              <div class="step-text muted-text">Delivered</div>
+              <div class="step-sub">Pending</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="sidebar-card">
+        <p class="section-label">Quick Actions</p>
+        <button class="btn-green" onclick="location.href='orders.html'">+ New Order</button>
+        <button class="btn-outline" onclick="location.href='track.html'">View All Routes</button>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>PagePost Delivery &copy; 2026</span>
+    <span>DevOps Project &mdash; Docker &bull; Kubernetes &bull; Ansible &bull; GitHub Actions</span>
+  </footer>
+
+  <script>
+    function filterOrders(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.order-card').forEach(card => {
+        if (status === 'all' || card.dataset.status === status) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function trackOrder() {
+      const id = document.getElementById('track-id').value.trim().toUpperCase();
+      const result = document.getElementById('track-result');
+      const orders = {
+        'BP-4821': { status: 'In Transit', book: 'Dune', eta: '2:30 PM' },
+        'BP-4822': { status: 'Delivered', book: 'Atomic Habits', eta: 'Delivered at 11:45 AM' },
+        'BP-4823': { status: 'Preparing', book: 'The Pragmatic Programmer', eta: 'Dispatching soon' },
+        'BP-4824': { status: 'Pending', book: '1984', eta: 'Not yet dispatched' },
+        'BP-4825': { status: 'In Transit', book: 'Clean Code', eta: '3:15 PM' },
+        'BP-4826': { status: 'Delivered', book: 'The Hobbit', eta: 'Delivered at 9:52 AM' },
+      };
+      if (orders[id]) {
+        const o = orders[id];
+        result.innerHTML = '<strong>' + o.book + '</strong><br>Status: ' + o.status + '<br>ETA: ' + o.eta;
+        result.className = 'track-result show';
+      } else {
+        result.innerHTML = 'Order not found. Please check the ID.';
+        result.className = 'track-result show error';
+      }
+    }
+  </script>
+
+</body>
+</html>

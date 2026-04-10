@@ -1,0 +1,6 @@
+.git
+.github
+*.md
+ansible/
+k8s/
+.DS_Store

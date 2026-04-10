@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PagePost — Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">&#128218; PagePost Delivery</div>
+    <nav class="nav">
+      <a href="index.html">Dashboard</a>
+      <a href="orders.html">Orders</a>
+      <a href="track.html">Track</a>
+      <a href="admin.html" class="active">Admin</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Admin Panel</h1>
+      <p>Manage orders, couriers and system settings</p>
+    </div>
+  </section>
+
+  <main class="content-full">
+
+    <div class="admin-grid">
+
+      <!-- UPDATE ORDER STATUS -->
+      <div class="form-card">
+        <p class="section-label">Update Order Status</p>
+        <div class="form-group">
+          <label>Order ID</label>
+          <input type="text" id="a-order-id" placeholder="BP-4821" />
+        </div>
+        <div class="form-group">
+          <label>New Status</label>
+          <select id="a-status">
+            <option value="pending">Pending</option>
+            <option value="preparing">Preparing</option>
+            <option value="transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+        <button class="btn-brown" onclick="updateStatus()">Update Status</button>
+        <div id="status-msg" class="confirm-msg hidden"></div>
+      </div>
+
+      <!-- ASSIGN COURIER -->
+      <div class="form-card">
+        <p class="section-label">Assign Courier</p>
+        <div class="form-group">
+          <label>Order ID</label>
+          <input type="text" id="a-courier-order" placeholder="BP-4821" />
+        </div>
+        <div class="form-group">
+          <label>Courier Name</label>
+          <input type="text" id="a-courier-name" placeholder="Courier full name" />
+        </div>
+        <div class="form-group">
+          <label>Vehicle</label>
+          <select id="a-vehicle">
+            <option>Bicycle</option>
+            <option>Motorbike</option>
+            <option>Van</option>
+            <option>Electric Bike</option>
+          </select>
+        </div>
+        <button class="btn-green" onclick="assignCourier()">Assign Courier</button>
+        <div id="courier-msg" class="confirm-msg hidden"></div>
+      </div>
+
+      <!-- SYSTEM STATS -->
+      <div class="form-card">
+        <p class="section-label">System Overview</p>
+        <div class="admin-stats">
+          <div class="admin-stat"><span class="as-val">127</span><span class="as-lbl">Total Today</span></div>
+          <div class="admin-stat"><span class="as-val">14</span><span class="as-lbl">In Transit</span></div>
+          <div class="admin-stat"><span class="as-val">89</span><span class="as-lbl">Delivered</span></div>
+          <div class="admin-stat"><span class="as-val">8</span><span class="as-lbl">Pending</span></div>
+          <div class="admin-stat"><span class="as-val">94%</span><span class="as-lbl">On-Time</span></div>
+          <div class="admin-stat"><span class="as-val">6</span><span class="as-lbl">Couriers Active</span></div>
+        </div>
+      </div>
+
+      <!-- DEVOPS STATUS -->
+      <div class="form-card">
+        <p class="section-label">DevOps Infrastructure</p>
+        <div class="devops-list">
+          <div class="devops-item">
+            <span class="devops-icon">&#127959;</span>
+            <div>
+              <div class="devops-name">Docker Container</div>
+              <div class="devops-sub">nginx:alpine &mdash; port 8080</div>
+            </div>
+            <span class="badge-green">Running</span>
+          </div>
+          <div class="devops-item">
+            <span class="devops-icon">&#9096;</span>
+            <div>
+              <div class="devops-name">Kubernetes</div>
+              <div class="devops-sub">2 replicas &mdash; NodePort 30080</div>
+            </div>
+            <span class="badge-green">Healthy</span>
+          </div>
+          <div class="devops-item">
+            <span class="devops-icon">&#9881;</span>
+            <div>
+              <div class="devops-name">GitHub Actions</div>
+              <div class="devops-sub">CI/CD pipeline &mdash; main branch</div>
+            </div>
+            <span class="badge-green">Passing</span>
+          </div>
+          <div class="devops-item">
+            <span class="devops-icon">&#128196;</span>
+            <div>
+              <div class="devops-name">Ansible Playbook</div>
+              <div class="devops-sub">Local deploy &mdash; localhost</div>
+            </div>
+            <span class="badge-amber">Standby</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>PagePost Delivery &copy; 2026</span>
+    <span>DevOps Project &mdash; Docker &bull; Kubernetes &bull; Ansible &bull; GitHub Actions</span>
+  </footer>
+
+  <script>
+    function updateStatus() {
+      const id = document.getElementById('a-order-id').value.trim().toUpperCase();
+      const status = document.getElementById('a-status').value;
+      const msg = document.getElementById('status-msg');
+      if (!id) { msg.textContent = 'Please enter an Order ID.'; msg.className = 'confirm-msg show error'; return; }
+      msg.textContent = '✓ Order ' + id + ' status updated to "' + status + '"';
+      msg.className = 'confirm-msg show';
+      setTimeout(() => msg.className = 'confirm-msg hidden', 4000);
+    }
+    function assignCourier() {
+      const id = document.getElementById('a-courier-order').value.trim().toUpperCase();
+      const name = document.getElementById('a-courier-name').value.trim();
+      const vehicle = document.getElementById('a-vehicle').value;
+      const msg = document.getElementById('courier-msg');
+      if (!id || !name) { msg.textContent = 'Please fill in Order ID and Courier Name.'; msg.className = 'confirm-msg show error'; return; }
+      msg.textContent = '✓ ' + name + ' (' + vehicle + ') assigned to order ' + id;
+      msg.className = 'confirm-msg show';
+      setTimeout(() => msg.className = 'confirm-msg hidden', 4000);
+    }
+  </script>
+
+</body>
+</html>
